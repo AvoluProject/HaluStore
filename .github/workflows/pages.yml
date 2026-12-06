@@ -1,10 +1,10 @@
-name: Deploy HALU STORE to GitHub Pages
+name: Deploy HALU STORE
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -19,6 +19,43 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate catalogue and original artwork
+        run: python tools/generate_catalog.py
+      - name: Validate source tree and prepare site
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          root=Path('.')
+          products=json.loads((root/'data/products.json').read_text())
+          arts=list((root/'assets/products').glob('*.svg'))
+          assert len(products)==260, f'expected 260 products, got {len(products)}'
+          assert len(arts)==260, f'expected 260 illustrations, got {len(arts)}'
+          source=[p for p in root.rglob('*') if p.is_file() and '.git' not in p.parts and 'dist' not in p.parts]
+          total=sum(p.stat().st_size for p in source)
+          lines=sum(len(p.read_text(encoding='utf-8',errors='ignore').splitlines()) for p in source if p.suffix in {'.py','.js','.css','.html','.json','.svg'})
+          print(f'Files: {len(source)} | Source: {total:,} bytes | Lines incl. SVG/data: {lines:,}')
+          assert total > 10*1024*1024, f'source size below 10 MiB: {total}'
+          assert lines > 10000, f'source lines below 10k: {lines}'
+          dist=root/'dist'
+          if dist.exists():
+              import shutil; shutil.rmtree(dist)
+          dist.mkdir()
+          for name in ['index.html','manifest.webmanifest','sw.js']:
+              shutil.copy2(root/name,dist/name)
+          for name in ['src','data','assets']:
+              shutil.copytree(root/name,dist/name)
+          PY
+      - name: Commit generated catalogue and artwork
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data assets/products BUILD_REPORT.md
+          git diff --cached --quiet || (git commit -m "Build HALU STORE catalogue and artwork" && git push)
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
@@ -26,7 +63,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
