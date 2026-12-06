@@ -29,7 +29,7 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import json
+          import json, shutil
           root=Path('.')
           products=json.loads((root/'data/products.json').read_text())
           arts=list((root/'assets/products').glob('*.svg'))
@@ -43,7 +43,7 @@ jobs:
           assert lines > 10000, f'source lines below 10k: {lines}'
           dist=root/'dist'
           if dist.exists():
-              import shutil; shutil.rmtree(dist)
+              shutil.rmtree(dist)
           dist.mkdir()
           for name in ['index.html','manifest.webmanifest','sw.js']:
               shutil.copy2(root/name,dist/name)
