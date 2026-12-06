@@ -1,4 +1,5 @@
 name: Deploy HALU STORE
+# Source pipeline: 260 local products, 260 SVG artworks, 10 MiB+ source validation
 on:
   push:
     branches: [main]
