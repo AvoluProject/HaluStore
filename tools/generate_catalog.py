@@ -40,7 +40,7 @@ for i,p in enumerate(products):
 <title id="t">{p["title"]}</title><desc id="d">Artwork vektor produk {p["title"]}, HALU STORE</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#18233d" flood-opacity=".25"/></filter></defs>
 <rect width="900" height="900" rx="80" fill="url(#bg)"/>
-{''.join(shapes)}
+{chr(10).join(shapes)}
 {hero}
 <rect x="55" y="55" width="790" height="790" rx="55" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
 <text x="86" y="790" fill="#fff" font-family="Arial" font-size="26" font-weight="700" letter-spacing="4">HALU SELECT</text><text x="86" y="830" fill="#fff" font-family="Arial" font-size="18">{p["id"]} · {p["category"]}</text></svg>'''
