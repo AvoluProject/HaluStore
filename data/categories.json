@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Elektronik",
+    "count": 20
+  },
+  {
+    "name": "Fashion",
+    "count": 20
+  },
+  {
+    "name": "Rumah",
+    "count": 20
+  },
+  {
+    "name": "Kecantikan",
+    "count": 20
+  },
+  {
+    "name": "Olahraga",
+    "count": 20
+  },
+  {
+    "name": "Gaming",
+    "count": 20
+  },
+  {
+    "name": "Aksesori",
+    "count": 20
+  },
+  {
+    "name": "Dapur",
+    "count": 20
+  },
+  {
+    "name": "Outdoor",
+    "count": 20
+  },
+  {
+    "name": "Buku",
+    "count": 20
+  },
+  {
+    "name": "Audio",
+    "count": 20
+  },
+  {
+    "name": "Anak",
+    "count": 20
+  },
+  {
+    "name": "Otomotif",
+    "count": 20
+  }
+]
